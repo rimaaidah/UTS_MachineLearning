@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <title>Prediksi Kasus COVID-19</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+<div class="page">
+
+    <header class="header">
+        <h1>Prediksi Kasus Positif COVID-19 Harian</h1>
+        <p class="subtitle">Kabupaten/Kota Provinsi Jawa Barat</p>
+    </header>
+
+    <main class="main-column">
+
+        <section class="card">
+            <h2 class="card-title">Form Prediksi</h2>
+
+            {% if error %}
+            <div class="alert">{{ error }}</div>
+            {% endif %}
+
+            <form method="POST" class="form">
+                <div class="form-group">
+                    <label>Kabupaten/Kota</label>
+                    <select name="kota" required>
+                        <option value="">-- Pilih Kabupaten/Kota --</option>
+                        {% for k in kota_options %}
+                        <option value="{{ k }}">{{ k }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>Tanggal Prediksi</label>
+                    <input type="date" name="tanggal" required>
+                </div>
+
+                <div class="btn-wrapper">
+                    <button class="btn-primary">Prediksi Kasus</button>
+                </div>
+            </form>
+        </section>
+
+        {% if show_result %}
+        <section class="card">
+            <h2 class="card-title">Hasil Prediksi</h2>
+
+            <p class="result-number">{{ prediction }}</p>
+            <p class="result-context">
+                Kasus positif harian<br>
+                <span class="result-detail">{{ selected_city }} — {{ selected_date }}</span>
+            </p>
+
+            <div class="chart-section">
+                <h3>Tren Kasus Positif Harian</h3>
+                <img src="data:image/png;base64,{{ graph1 }}" class="chart-image">
+            </div>
+
+            <div class="chart-section">
+                <h3>Grafik Evaluasi Model (Aktual vs Prediksi)</h3>
+                <img src="data:image/png;base64,{{ graph2 }}" class="chart-image">
+            </div>
+
+            <div class="back-link-wrapper">
+                <a href="/reset" class="back-link">← Kembali</a>
+            </div>
+        </section>
+        {% endif %}
+
+    </main>
+
+</div>
+
+</body>
+</html>
